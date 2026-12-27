@@ -15,6 +15,15 @@ con revisión y confirmación idempotente. **No ofrece un contrato de canje entr
 negocios para pagar una suscripción de O Dental.** Tampoco se ha definido
 cuántos puntos equivalen a US$5 ni quién financia esa recompensa.
 
+Ruta inicial más sencilla: Mediteksa podría financiar un beneficio VINKA
+«Un mes de O Dental» dentro de su propio programa. La clínica sería la cuenta
+afiliada y un representante autorizado confirmaría el canje. Esto usaría
+puntos ganados en ese programa, sin convertir puntos de otros comercios.
+El canje de puntos acumulados en varios programas requiere una política
+separada de conversión y compensación. Aun en la ruta inicial falta un
+adaptador confiable que convierta el comprobante confirmado de VINKA en
+vigencia de O Dental; el comprobante actual indica «Entrega pendiente».
+
 Contrato objetivo entre servicios, no implementado:
 
 1. El administrador de la clínica elige pagar el período o solicitar canje.
