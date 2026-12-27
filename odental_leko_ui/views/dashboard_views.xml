@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_odental_leko_dashboard" model="ir.actions.client">
+        <field name="name">Resumen O Dental</field>
+        <field name="tag">odental_leko_ui.dashboard</field>
+    </record>
+    <menuitem id="menu_odental_leko_dashboard" name="Resumen"
+              parent="odental_core.menu_odental_root"
+              action="action_odental_leko_dashboard" sequence="5"
+              groups="odental_core.group_odental_user"/>
+</odoo>
