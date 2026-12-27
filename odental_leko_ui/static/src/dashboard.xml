@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="odental_leko_ui.Dashboard">
+        <div class="od_leko_shell">
+            <nav class="od_leko_rail" aria-label="Navegación O Dental">
+                <div class="od_leko_brand"><span>O</span> Dental <small>ENTORNO CLÍNICO</small></div>
+                <div class="od_leko_nav">
+                    <span class="od_leko_active" aria-current="page">Resumen</span>
+                    <button type="button" t-on-click="openAgenda">Agenda</button>
+                    <button type="button" t-on-click="openPatients">Pacientes</button>
+                </div>
+            </nav>
+            <main class="od_leko_main">
+                <header class="od_leko_header">
+                    <div><strong>O Dental</strong><span t-if="state.data"> · <t t-esc="state.data.company_name"/></span></div>
+                    <span>Espacio clínico</span>
+                </header>
+                <div class="od_leko_content">
+                    <div class="od_leko_intro">
+                        <div><h1>Resumen de la clínica</h1><p>Agenda y disponibilidad de la organización seleccionada.</p></div>
+                        <button type="button" class="od_leko_primary"
+                                t-if="state.data &amp;&amp; state.data.organization_id"
+                                t-on-click="newAppointment">Nueva cita</button>
+                    </div>
+                    <div role="status" class="od_leko_loading" t-if="state.loading">Cargando resumen…</div>
+                    <div role="alert" class="od_leko_error" t-if="state.error">
+                        <span t-esc="state.error"/>
+                        <button type="button" t-on-click="() => this.reload()">Reintentar</button>
+                    </div>
+                    <t t-if="state.data &amp;&amp; !state.loading">
+                        <t t-if="!state.data.organization_id">
+                            <div class="od_leko_empty">Tu usuario no está vinculado a una organización clínica activa de esta empresa. Pide que revisen tu ficha y tus permisos en O Dental.</div>
+                        </t>
+                        <t t-else="">
+                            <div class="od_leko_filter">
+                                <label for="od_leko_org">Organización</label>
+                                <select id="od_leko_org" t-on-change="selectOrganization">
+                                    <t t-foreach="state.data.organizations" t-as="org" t-key="org.id">
+                                        <option t-att-value="org.id" t-att-selected="org.id === state.data.organization_id"><t t-esc="org.name"/></option>
+                                    </t>
+                                </select>
+                                <span>Fecha: <t t-esc="state.data.date"/></span>
+                            </div>
+                            <div class="od_leko_metrics">
+                                <div class="od_leko_metric"><span>Citas del día</span><strong t-esc="state.data.metrics.appointments"/></div>
+                                <div class="od_leko_metric"><span>Confirmadas</span><strong t-esc="state.data.metrics.confirmed"/></div>
+                                <div class="od_leko_metric"><span>Por confirmar</span><strong t-esc="state.data.metrics.pending"/></div>
+                                <div class="od_leko_metric"><span>Bloques privados</span><strong t-esc="state.data.metrics.busy"/></div>
+                            </div>
+                            <div class="od_leko_columns">
+                                <section class="od_leko_card">
+                                    <div class="od_leko_card_head"><h2>Agenda de hoy</h2><button type="button" t-on-click="openAgenda">Ver agenda</button></div>
+                                    <div t-if="!state.data.appointments.length" class="od_leko_empty">No hay citas ni bloqueos para esta fecha.</div>
+                                    <t t-foreach="state.data.appointments" t-as="appointment" t-key="appointment.id">
+                                        <button type="button" class="od_leko_appointment" t-on-click="() => this.openAppointment(appointment)">
+                                            <time t-esc="appointment.time"/>
+                                            <span class="od_leko_names">
+                                                <strong t-esc="appointment.patient"/>
+                                                <small><t t-esc="appointment.professional"/><t t-if="appointment.service"> · <t t-esc="appointment.service"/></t></small>
+                                            </span>
+                                            <span class="od_leko_status" t-att-class="'od_leko_status ' + (appointment.conflict ? 'conflict' : appointment.kind === 'busy' ? 'busy' : 'clinical')"
+                                                  t-esc="appointment.conflict ? 'Conflicto: revisar' : appointment.kind === 'busy' ? 'Ocupado' : appointment.state"/>
+                                        </button>
+                                    </t>
+                                    <p class="od_leko_more" t-if="state.data.has_more">Hay más turnos. Abre la agenda para verlos todos.</p>
+                                </section>
+                                <section class="od_leko_card od_leko_side">
+                                    <h2>O Dental y LEKO</h2>
+                                    <p>Los datos clínicos permanecen en O Dental. Las conexiones comerciales se activarán solo cuando tengan contrato, permisos y pruebas de aislamiento.</p>
+                                    <div class="od_leko_box"><strong>Plan comercial en diseño</strong><span>US$5 al mes. El canje con VINKA requiere definir la equivalencia de puntos y confirmar cada operación.</span></div>
+                                    <div class="od_leko_box"><strong>Novedades Mediteksa</strong><span>Espacio reservado para anuncios aprobados, separado de la historia clínica y sin usar datos de salud para segmentar.</span></div>
+                                </section>
+                            </div>
+                        </t>
+                    </t>
+                </div>
+            </main>
+        </div>
+    </t>
+</templates>
