@@ -37,12 +37,13 @@ class ODentalLekoDashboard(models.AbstractModel):
         else:
             selected = organizations[:1]
 
+        today = fields.Date.context_today(self)
         choices = [{"id": org.id, "name": org.name} for org in organizations]
         empty = {
             "organizations": choices,
             "organization_id": selected.id if selected else False,
             "company_name": company.name,
-            "date": fields.Date.context_today(self).isoformat(),
+            "date": today.isoformat(),
             "metrics": {"appointments": 0, "confirmed": 0, "pending": 0, "busy": 0},
             "appointments": [],
             "has_more": False,
@@ -54,7 +55,6 @@ class ODentalLekoDashboard(models.AbstractModel):
             tz = ZoneInfo(self.env.context.get("tz") or user.tz or "UTC")
         except ZoneInfoNotFoundError:
             tz = ZoneInfo("UTC")
-        today = fields.Date.context_today(self)
         start_local = datetime.combine(today, time.min, tzinfo=tz)
         end_local = datetime.combine(today + timedelta(days=1), time.min, tzinfo=tz)
         start_utc = start_local.astimezone(timezone.utc).replace(tzinfo=None)
